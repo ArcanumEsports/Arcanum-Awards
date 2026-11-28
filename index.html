@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcanum Awards 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Tungsten";font-weight:700;font-style:normal;font-display:swap;src:local("Tungsten Bold"),local("Tungsten-Bold"),url("fonts/Tungsten-Bold.woff2") format("woff2")}
+@font-face{font-family:"Foundry Gridnik";font-weight:400;font-style:normal;font-display:swap;src:local("Foundry Gridnik Regular"),local("FoundryGridnik-Regular"),url("fonts/FoundryGridnik-Regular.woff2") format("woff2")}
+@font-face{font-family:"Foundry Gridnik";font-weight:700;font-style:normal;font-display:swap;src:local("Foundry Gridnik Bold"),local("FoundryGridnik-Bold"),url("fonts/FoundryGridnik-Bold.woff2") format("woff2")}
+:root{--ft:"Tungsten","Oswald",Impact,"Arial Narrow",sans-serif;--fb:"Foundry Gridnik","Montserrat",system-ui,sans-serif}
+
+/* VOICE: gala de premios estilo transmisión: solemne en los títulos, directa en los botones.
+   IDEA: replica la estructura de una página de nominados de gala (portada, cuadrícula de categorías, barra de votación, tarjetas con botón).
+   PICTURE: tarjetas cuadradas de nominados con foto o inicial gigante; la estrella de Arcanum de fondo en la portada.
+   COLOUR and TYPE: grafito casi negro, lima #CFFF04 como el naranja de la referencia, índigo y fucsia en las tarjetas; Playfair Display 900 + Montserrat.
+   LAYOUT: barra superior, vistas por hash (#inicio, #categorias, #cat-N, #resultados), barra de votación pegajosa. */
+:root{color-scheme:dark;--bg:#0d0f10;--sf:#151a1b;--sf2:#1d2425;--ln:#2f4a4c;--ink:#F5F5F0;--mu:#A7B0B0;--lime:#CFFF04;--fu:#FF2E9A;--in:#5D00FF;--teal:#7FA7AE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 var(--fb);overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.serif{font-family:var(--ft);font-weight:700;text-transform:uppercase;line-height:1;margin:0;letter-spacing:.01em}
+.up{text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(5vw,16px)}
+:focus-visible{outline:3px solid var(--fu);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Barra superior */
+.top{position:sticky;top:0;z-index:30;background:#111617;border-bottom:1px solid #000}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:68px;flex-wrap:wrap}
+.top img{height:34px;width:auto;display:block}
+.nav{display:flex;gap:24px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.03em;text-transform:uppercase;padding:8px 0;border-bottom:2px solid transparent}
+.nav a.on{border-bottom-color:var(--lime)}
+.who{margin-left:auto;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.who b{color:var(--lime)}
+.login{min-height:40px;padding:8px 16px;font-size:13px}
+.me{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mu)}
+.me button{background:none;border:1px solid var(--ln);color:var(--ink);padding:7px 12px;cursor:pointer;font-size:12px;font-weight:700;text-transform:uppercase}
+@media(max-width:760px){.me span{display:none}}
+
+/* Portada */
+.hero{position:relative;overflow:hidden;min-height:min(78vh,640px);display:flex;align-items:center;background:radial-gradient(ellipse at 75% 45%,rgba(93,0,255,.45),transparent 60%),radial-gradient(ellipse at 95% 90%,rgba(255,46,154,.28),transparent 55%),#0a0c0d}
+.hero .big{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:min(56vw,620px);height:auto;object-fit:contain;opacity:.95}
+.hero .wrap{position:relative;width:100%}
+.hero h1{font-size:clamp(52px,8vw,96px)}
+.hero p{max-width:34ch;font-size:clamp(17px,1.6vw,21px);text-transform:uppercase;font-weight:600;line-height:1.3;margin:22px 0 30px}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:2px;padding:14px 24px;min-height:48px;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;text-decoration:none;background:var(--lime);color:#111}
+.btn.alt{background:var(--teal);color:#111}
+.btn.dark{background:var(--sf2);color:var(--ink);border:1px solid var(--ln)}
+.btn:disabled{background:#2a2f30;color:#7c8585;cursor:not-allowed}
+
+/* Categorías */
+.catsv{padding:clamp(40px,6vw,80px) 0 90px;background:radial-gradient(ellipse at 0% 0%,rgba(93,0,255,.22),transparent 50%),var(--bg)}
+.ch{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;margin-bottom:34px}
+.ch h1{font:700 clamp(46px,6vw,66px)/1 var(--ft);text-transform:uppercase;margin:0 0 22px;flex-basis:100%}
+.ch h1 span{color:var(--lime)}
+.search{flex:1 1 320px;max-width:470px;display:flex;align-items:center;gap:10px;background:rgba(127,167,174,.12);border:1px solid var(--teal);border-radius:4px;padding:0 14px}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:500 16px var(--fb);padding:14px 0;outline:none}
+.search input::placeholder{color:var(--mu)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px}
+.tile{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:14px;background:var(--sf);border:2px solid var(--ln);text-decoration:none;font-weight:800;font-size:15px;line-height:1.2;text-transform:uppercase;transition:background .15s,color .15s,border-color .15s;position:relative}
+.tile:hover{background:var(--lime);color:#111;border-color:var(--lime)}
+.tile .st{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mu)}
+.tile.done{border-color:var(--lime)}
+.tile.done .st{color:var(--lime)}
+.tile:hover .st{color:#111}
+.empty{color:var(--mu);padding:20px 0}
+
+/* Barra de votación */
+.vbar{position:sticky;top:68px;z-index:25;background:var(--lime);color:#111}
+.vbar .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:50px;gap:12px}
+.vbar a,.vbar button{background:none;border:0;cursor:pointer;text-decoration:none;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:12px 4px;color:#111}
+.vbar .mid{display:flex;gap:28px;align-items:center}
+.vbar .mid .all{font-size:17px;font-weight:800}
+.vbar [aria-disabled=true]{opacity:.4;pointer-events:none}
+.vbar .cnt{justify-self:end;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;text-transform:uppercase}
+.vbar .cnt b{font:700 34px var(--ft)}
+
+/* Vista categoría */
+.catv{padding:clamp(36px,6vw,80px) 0 100px;background:radial-gradient(ellipse at 80% 0%,rgba(93,0,255,.25),transparent 55%),var(--bg)}
+.ct{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,64px)}
+.ct h1{font-size:clamp(40px,6.4vw,80px);text-wrap:balance;max-width:16ch}
+.ct p{font-size:clamp(16px,1.5vw,19px);max-width:52ch;margin:20px 0 0}
+.ct p.about{font-size:clamp(18px,1.8vw,22px);margin:18px 0 0}
+.editVote,.cancelEdit{margin-left:8px;padding:6px 14px;font-size:14px}
+.ct #cDesc{margin-top:12px;font-size:15px;color:var(--mu)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:24px 22px}
+.cd{display:flex;flex-direction:column}
+.pic{aspect-ratio:1;position:relative;overflow:hidden;display:grid;place-items:center}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .l{font:700 clamp(72px,9vw,110px)/1 var(--ft);color:rgba(255,255,255,.92)}
+.pic.logo{background:radial-gradient(circle at 50% 40%,#26302f,#121718)}.pic.logo img{object-fit:contain;padding:12%}
+.pic.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#000}.pic.duo img{position:static;width:100%;height:100%;object-fit:cover}
+.p0{background:linear-gradient(160deg,#7a2cff,var(--in) 55%,#2a0077)}
+.p1{background:linear-gradient(160deg,#ff6ab8,var(--fu) 55%,#8a0f4e)}
+.p2{background:linear-gradient(160deg,#3a4446,#1f2627 60%,#121718)}.p2 .l{color:var(--lime)}
+.vote{border:0;background:#161c1d;color:var(--ink);min-height:46px;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;transition:background .15s,color .15s}
+.vote:hover:not(:disabled){background:#243031}
+.cd.sel .vote{background:var(--lime);color:#111}
+.cd.sel .pic{outline:3px solid var(--lime);outline-offset:-3px}
+.vote:disabled{cursor:default}
+.locked .cd:not(.sel){opacity:.45}
+.cd h3{font:700 24px/1.05 var(--ft);text-transform:uppercase;margin:14px 0 4px;overflow-wrap:anywhere}
+.cd small{color:var(--mu);font-size:15px}
+.cd .dsc{margin:0 0 6px;font-size:14px;line-height:1.35;color:var(--mu)}
+.navfoot{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
+
+/* Avisos */
+.notice{margin:0 0 26px}
+.notice div{padding:14px 18px;background:var(--sf2);border-left:4px solid var(--fu)}
+.notice div.ok{border-left-color:var(--lime)}
+.notice:empty{display:none}
+
+/* Resultados */
+.resv{padding:clamp(36px,6vw,72px) 0 90px}
+.rh{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:30px}
+.rh h1{font-size:clamp(40px,6vw,72px)}
+.rh p{color:var(--mu);margin:12px 0 0;font-size:14px}
+.stat b{font:700 60px/1 var(--ft);color:var(--lime);display:block}
+.stat span{color:var(--mu);font-size:13px;text-transform:uppercase;font-weight:700}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:20px}
+.rc{background:var(--sf);border:1px solid var(--ln);padding:20px}
+.rc h2{font:700 22px var(--ft);text-transform:uppercase;margin:0 0 14px;display:flex;justify-content:space-between;gap:10px}
+.rc h2 span{color:var(--mu);font-size:13px;white-space:nowrap}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px;margin-bottom:10px}
+.rr .n{font-variant-numeric:tabular-nums;color:var(--mu);white-space:nowrap}
+.rr .b{grid-column:1/-1;height:8px;background:var(--sf2)}
+.rr .b i{display:block;height:100%;background:var(--in)}
+.rr.w .b i{background:var(--lime)}.rr.w .t{color:var(--lime);font-weight:700}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.sheet{background:var(--sf);border:1px solid var(--ln);max-width:580px;width:100%;max-height:86vh;display:flex;flex-direction:column}
+.sheet h3{font-size:32px;padding:24px 24px 8px}
+.sheet p{margin:0 24px 12px;color:var(--mu)}
+.sheet ol{margin:0;padding:4px 24px 4px 46px;overflow:auto;flex:1}
+.sheet li{padding:6px 0;border-bottom:1px solid var(--ln)}
+.sheet li span{display:block;color:var(--mu);font-size:13px;text-transform:uppercase;font-weight:700}
+.sheet .act{display:flex;gap:12px;justify-content:flex-end;padding:18px 24px;flex-wrap:wrap}
+
+
+/* Ventana "Sigue votando" */
+.keep{position:fixed;inset:0;z-index:45;background:rgba(8,10,11,.82);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:84px 16px 24px;overflow:auto}
+.keep[hidden]{display:none}
+.kp{background:#0f1415;border-left:2px solid var(--lime);border-right:2px solid var(--lime);max-width:760px;width:100%;padding:18px clamp(18px,4vw,46px) 40px}
+.kp .x{display:flex;justify-content:flex-end}
+.kp .x button{background:none;border:0;cursor:pointer;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:10px 0;text-decoration:underline;text-underline-offset:6px}
+.kh{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:20px 0 26px;border-bottom:1px solid var(--ln)}
+.kh h2{font:700 clamp(44px,6vw,64px)/1 var(--ft);text-transform:uppercase;margin:0}
+.vcard{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding:clamp(18px,3vw,30px);background:radial-gradient(circle at 30% 50%,rgba(93,0,255,.45),transparent 60%),#121a1c;border:1px solid var(--ln)}
+.vcard .k1{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);text-align:center}
+.vcard .k2{font:700 clamp(34px,4.4vw,50px)/1.05 var(--ft);text-transform:uppercase;text-align:center;color:var(--lime);margin:18px 0;text-wrap:balance}
+.vcard .k3{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.vcard .k3 img{display:block;height:34px;width:auto;margin:12px auto 0}
+.vcard .pk{background:#0b0f10}
+.vcard .pk .pic{aspect-ratio:4/5}
+.vcard .pk h3{font:700 26px/1.05 var(--ft);text-transform:uppercase;text-align:center;margin:0;padding:12px 10px 4px;color:var(--lime)}
+.vcard .pk small{display:block;text-align:center;padding-bottom:12px;color:var(--mu);font-size:12px;font-weight:700;text-transform:uppercase}
+@media(max-width:600px){.vcard{grid-template-columns:1fr}.keep{padding-top:72px}}
+[hidden]{display:none!important}
+@media(max-width:760px){
+  .vbar .wrap{grid-template-columns:1fr auto;padding-block:4px}
+  .vbar .mid{grid-column:1/-1;order:3;justify-content:space-between;gap:10px;border-top:1px solid rgba(0,0,0,.15)}
+  .vbar .mid a{white-space:nowrap;font-size:12px!important;padding-inline:0}
+  .hero .big{opacity:.3;width:90vw;right:-25%}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .cd h3{font-size:20px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .nav{gap:16px}.nav a{font-size:13px}
+  .who{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="#inicio" aria-label="Inicio"><img src="logo-blanco.png" alt="Arcanum Esports" width="720" height="291"></a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#inicio" data-v="inicio">Inicio</a>
+    <a href="#categorias" data-v="categorias">Nominados</a>
+    <a href="#resultados" data-v="resultados" id="navRes" hidden>Resultados</a>
+  </nav>
+  <div class="who" id="who">Votos <b id="whoN">0/32</b></div>
+  <button class="btn dark login" id="loginBtn" hidden>Iniciar sesión con Google</button>
+  <div class="me" id="me" hidden><span id="meName"></span><button id="logout">Salir</button></div>
+</div></header>
+
+<!-- PORTADA -->
+<section id="v-inicio">
+  <div class="hero">
+    <img class="big" src="fotos/ACE26.png" alt="">
+    <div class="wrap">
+      <h1 class="serif">Nominados</h1>
+      <p>Conoce a los nominados y empieza a votar. Elige uno por categoría y envía tu votación. Podrás editarla hasta el 15 de diciembre (hora de México).</p>
+      <div class="btns"><a class="btn alt" href="#categorias">Ver todas las categorías</a><a class="btn" href="#cat-1">Empezar a votar</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORÍAS -->
+<section id="v-categorias" class="catsv" hidden><div class="wrap">
+  <div class="notice" id="notice1" aria-live="polite"></div>
+  <div class="ch">
+    <h1><span>2026</span> Nominados</h1>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar categoría o nominado" aria-label="Buscar categoría o nominado"></label>
+    <button class="btn sendBtn" disabled>Enviar mi votación</button>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <p class="empty" id="noRes" hidden>No hay categorías ni nominados con ese nombre.</p>
+</div></section>
+
+<!-- CATEGORÍA -->
+<section id="v-cat" hidden>
+  <div class="vbar"><div class="wrap">
+    <a href="#categorias">← Salir</a>
+    <div class="mid"><a id="prev">← Anterior</a><a class="all" href="#categorias">Ver todas las categorías</a><a id="next">Siguiente →</a></div>
+    <div class="cnt">Votos <b id="cntN">0/32</b></div>
+  </div></div>
+  <div class="catv"><div class="wrap">
+    <div class="notice" id="notice2" aria-live="polite"></div>
+    <div class="ct">
+      <div><h1 class="serif" id="cTitle"></h1><p id="cAbout" class="about" hidden></p><p id="cDesc"></p></div>
+      <button class="btn sendBtn" disabled>Enviar mi votación</button>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="navfoot"><a class="btn dark" id="prev2">← Anterior</a><a class="btn" id="next2">Siguiente categoría →</a></div>
+  </div></div>
+</section>
+
+<!-- RESULTADOS -->
+<section id="v-resultados" class="resv" hidden><div class="wrap">
+  <div class="rh">
+    <div><h1 class="serif">Resultados</h1><p>En vivo. Solo los correos de administrador ven esta sección.</p></div>
+    <div class="stat"><b id="rTotal">0</b><span>personas votaron</span></div>
+  </div>
+  <div class="notice" id="rNote"></div>
+  <div class="rgrid" id="rGrid"></div>
+</div></section>
+
+<div class="keep" id="keep" hidden role="dialog" aria-modal="true" aria-labelledby="kT">
+  <div class="kp">
+    <div class="x"><button id="kBack">Volver a la votación ✕</button></div>
+    <div class="kh"><h2 id="kT">Sigue votando</h2><a class="btn" id="kNext" href="#categorias">Siguiente categoría</a></div>
+    <div class="vcard">
+      <div><div class="k1">· · · Nominados 2026 · · ·</div><div class="k2" id="kCat"></div><div class="k3">Mi voto en<img src="logo-blanco.png" alt="Arcanum Esports" width="720" height="291"></div></div>
+      <div class="pk"><div id="kPic"></div><h3 id="kName"></h3><small>Mi elección</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="sheet">
+    <h3 class="serif" id="mT">¿Confirmas tu votación?</h3>
+    <p id="mWarn">Después de enviarla no podrás cambiar ningún voto.</p>
+    <ol id="mList"></ol>
+    <div class="act"><button class="btn dark" id="mNo">Revisar</button><button class="btn" id="mYes">Confirmar y enviar</button></div>
+  </div>
+</div>
+
+<script type="module">
+import * as CFG from "./firebase-config.js";
+const {firebaseConfig, ADMINS}=CFG;
+const CASTERS=(CFG.CASTERS||[]).map(x=>String(x).toLowerCase());
+{
+// Categorías y nominados. OJO: los votos se guardan por posición; no reordenes ni cambies nominados después de abrir la votación.
+const CATS=[
+ {n:"Caster del año",d:"El caster más completo que dio voz a las partidas de Arcanum Esports. Creatividad, fluidez, emoción y análisis.",o:["Dr. Fabiani","Cesarrom","Varquiria","Suster","FroyitoDraak","Manolo"]},
+ {n:"Mufa del año",d:"El talento que más veces “mufó” un resultado, serie o partida.",o:["Varquiria","Legy","Cesarrom","MAQS","Chris","FroyitoDraak"]},
+ {n:"Mejor fondo de cámara",d:"Premio para el talento con el fondo de cámara más creativo, interesante o memorable.",o:["Dr. Fabiani","Cesarrom","Ransabia","MAQS","Dianis"]},
+ {n:"Más Haven casteado",d:"Reconocimiento al narrador que más veces casteó el mapa de Haven.",o:["Varquiria","Cesarrom","Eventune","Ransabia"]},
+ {n:"Caster más guapo",d:"El caster varonil más atractivo de todos.",o:["Lyssan","Dr. Fabiani","Cesarrom","Varquiria","Chris","Kio","Rand0m","Ransabia","Muzhu","Coso","Manolo","Nitales","Suster","Eventune","FroyitoDraak"]},
+ {n:"Caster más proyectadx",d:"El talento que más se proyectó durante sus casteos o mesa de análisis.",o:["Dr. Fabiani","MAQS","Varquiria","Ransabia"]},
+ {n:"Caster más polémico",d:"Premio al talento que siempre le gusta mantener las cosas calientitas en cabina.",o:["Ransabia","MAQS","Varquiria","Ame"]},
+ {n:"Mejor analista",d:"El talento que mejor análisis y entendimiento aportó a la transmisión y sus co-casters.",o:["Manolo","Prody","Rand0m","Ame","Kio","Legy","Coso"]},
+ {n:"Mayor larper de VALORANT",d:"Premio de la vergüenza a aquel talento que juega muy poco VALORANT.",o:["Dr. Fabiani","Eventune","Cesarrom","Varquiria"]},
+ {n:"Equipo del año",d:"Reconocimiento al mejor equipo que haya participado en uno o varios torneos de Arcanum, representando su nivel, constancia y habilidad.",o:["Axolotitos Gaming Club","Random Players (ex-DCT)","Suni Esports (M5)","Nephyx Team","Xynapse Esports"]},
+ {n:"Jugador del año",d:"El jugador diferencial que se destacó sobre todos en el ACE26.",o:["xNeon","Aztkk","Zibraim","Leglacsy","Leyzin","Syzotth","Lightcat"]},
+ {n:"Chambeador del año",d:"Aquel caster más comprometido con la chamba.",o:["Dr. Fabiani","Manolo","Suster","Varquiria"]},
+ {n:"Novato del año",d:"Talento que debutó en los torneos de Arcanum.",o:["Legy","Kio","Crishan","MAQS","Aaliyah"]},
+ {n:"Veterano del año",d:"Talento que lleva presente en la escena del casteo desde hace bastante tiempo.",o:["Eventune","Suster","Nitales","Cesarrom","Ransabia","FroyitoDraak","Manolo"]},
+ {n:"Torneo favorito",d:"El evento que más disfrutaste.",o:["Arcanum Scrim Circuit de Invierno","Arcanum Supernova Invitational","Arcanum Scrim Circuit de Primavera","Arcanum Summer Face-Off","Arcanum Rift Circuit","Arcanum Términa Cup"]},
+ {n:"Peor pronunciador de nombres",d:"Aquel talento que siempre confundía nombres, pronunciaciones o términos al castear.",o:["Legy","FroyitoDraak","Ame","Dr. Fabiani"]},
+ {n:"Mejor comediante",d:"El talento que más risas nos sacó a todos durante el Arcanum Competitive Ecosystem 26.",o:["Varquiria","Ransabia","Nitales","Suster","Muzhu"]},
+ {n:"Mejor dúo",d:"El dúo de talentos que mejor se complementa y más calidad aportó.",o:["Varquiria y Ransabia","Suster y Nitales","Varquiria y Cesarrom","FroyitoDraak y Dianis","FroyitoDraak y Dr. Fabiani","Rand0m y Prody"]},
+ {n:"Mejor afición",d:"Reconocimiento al equipo que constantemente traía Viewership e interacciones durante sus partidos.",o:["Axolotitos Gaming Club","Xynapse Esports","Xiao Shizi","Nephyx Team","Tsuhi Esports","Ruined Souls"]},
+ {n:"Equipo Revelación",d:"Equipos que sorprendieron como underdogs en sus torneos.",o:["Pajama Parties (ASC PRIMAVERA)","HG4 (ASC INVIERNO)","KZD Lunar (SUPERNOVA INVITATIONAL)","Fenrir (SUMMER FACE-OFF)","Aural Gaming (RIFT CIRCUIT)"]},
+ {n:"Arcanum Staff del año",d:"Un reconocimiento a su Staff de Arcanum favorito.",o:["Neo (TODOLOGO)","JuanKFC (DISEÑADOR)","Yuu (Árbitra y organizadora)","MoonLimon (Content Manager)","Katkana","Dianis","Legy"]},
+ {n:"Mejor branding de caster",d:"Reconocimiento al caster más comprometido con su propia identidad y marca.",o:["Mr.Cacahuates (Manolo)","Politoxicómano y divorciado (Varquiria)","Máscara de monitor (Aaliyah)","Viejito adicto (Ransabia)","Doctor actor de voz (Dr. Fabiani)"]},
+ {n:"Mayor fail",d:"Premio de la vergüenza al caster que presentó alguna situación divertidamente incómoda durante transmisión.",o:["Cukka Chan (Legy)","Dormidito en stream (Varquiria)","Chiao Chichi (Suster)"]},
+ {n:"Mayor diva",d:"La caster más traka de Arcanum.",o:["Ame","Dr. Fabiani","Legy","Dianis","Kranelita"]},
+ {n:"Talento más guapa",o:["Legy","Dianis","Ame","MAQS","Aaliyah","Persefone","Prody"]},
+ {n:"Caster más gritón",d:"Aquel talento que más rompió tímpanos al narrar.",o:["Suster","Legy","Dianis","Dr. Fabiani","Ransabia"]},
+ {n:"El favorito de la gente",d:"Independientemente de su talento o desempeño, vota por tu caster favorito.",o:["Lyssan","Dr. Fabiani","Cesarrom","Varquiria","Chris","Legy","Kio","Rand0m","Prody","MAQS","Ransabia","Muzhu","Ame","Coso","Manolo","Nitales","Suster","Eventune","FroyitoDraak","Persefone","Dianis"]},
+ {n:"Mejor extranjero",d:"Premio a los casters originarios de otro país que no sea México.",o:["Varquiria","Cesarrom","Icarus","Legy","Kio","Rand0m","Prody","Lyssan"]},
+ {n:"Eminem de Arcanum",d:"Premio al caster que más dominó los casteos rápidos, conocidos como “doble tempo”.",o:["FroyitoDraak","Cesarrom","Dr. Fabiani","Muzhu","Manolo","Suster"]},
+ {n:"Mejor co-caster",d:"PREMIO SOLO PARA CASTERS; Reconoce al talento con el que más te gustó trabajar.",c:1,o:["Lyssan","Dr. Fabiani","Cesarrom","Varquiria","Chris","Legy","Kio","Rand0m","Prody","MAQS","Ransabia","Muzhu","Ame","Coso","Manolo","Nitales","Suster","Eventune","FroyitoDraak","Persefone","Dianis"]},
+ {n:"Host del Año",o:["Neo","MAQS","Taffy","Suster","Dr. Fabiani","Legy"]},
+ {n:"Caster con más Pechonalidad",o:["Ame","Legy","MAQS","Dianis","Muzhu","Suster"]}
+];
+// Fotos: "Nombre exacto del nominado": "url de la imagen". Si falta, se muestra la inicial.
+const PHOTOS={"Dianis": "fotos/dianis.jpg", "Eventune": "fotos/eventune.jpg", "Dr. Fabiani": "fotos/dr-fabiani.jpg", "FroyitoDraak": "fotos/froyitodraak.jpg", "Legy": "fotos/legy.jpg", "Lyssan": "fotos/lyssan.jpg", "Manolo": "fotos/manolo.jpg", "MAQS": "fotos/maqs.jpg", "Muzhu": "fotos/muzhu.jpg", "Nitales": "fotos/nitales.jpg", "Prody": "fotos/prody.jpg", "Rand0m": "fotos/rand0m.jpg", "Suster": "fotos/suster.jpg", "Varquiria": "fotos/varquiria.jpg", "Cesarrom": "fotos/cesarrom.jpg", "Coso": "fotos/coso.jpg", "Ransabia": "fotos/ransabia.jpg", "Random Players (ex-DCT)": "fotos/random-players-ex-dct.png", "Axolotitos Gaming Club": "fotos/axolotitos-gaming-club.png", "Xynapse Esports": "fotos/xynapse-esports.png", "Nephyx Team": "fotos/nephyx-team.png", "Suni Esports (M5)": "fotos/suni-esports-m5.png", "Arcanum Términa Cup": "fotos/arcanum-termina-cup.png", "Mr.Cacahuates (Manolo)": "fotos/manolo.jpg", "Politoxicómano y divorciado (Varquiria)": "fotos/varquiria.jpg", "Viejito adicto (Ransabia)": "fotos/ransabia.jpg", "Doctor actor de voz (Dr. Fabiani)": "fotos/dr-fabiani.jpg", "Cukka Chan (Legy)": "fotos/legy.jpg", "Dormidito en stream (Varquiria)": "fotos/varquiria.jpg", "Chiao Chichi (Suster)": "fotos/suster.jpg", "Ame": "fotos/ame.png", "Crishan": "fotos/crishan.jpg", "Kio": "fotos/kio.jpeg", "Aaliyah": "fotos/Aaliyah.png", "Máscara de monitor (Aaliyah)": "fotos/Aaliyah.png", "xNeon": "fotos/xNeon.png", "Aztkk": "fotos/aztkk.png", "Leyzin": "fotos/leyzin.png", "JuanKFC (DISEÑADOR)": "fotos/JuanKFC.jpg", "MoonLimon (Content Manager)": "fotos/Moonlimon.jpg", "Arcanum Summer Face-Off": "fotos/ASF.png", "Arcanum Scrim Circuit de Primavera": "fotos/Logo%20ASC%20Primavera.png", "Arcanum Supernova Invitational": "fotos/SupernovaInvitational.png", "Arcanum Scrim Circuit de Invierno": "fotos/asc_invierno.png", "Ruined Souls": "fotos/RS.png", "Xiao Shizi": "fotos/xiaoshizi.png", "Pajama Parties (ASC PRIMAVERA)": "fotos/PAJAMAPARTIES.png", "HG4 (ASC INVIERNO)": "fotos/HG4.png", "KZD Lunar (SUPERNOVA INVITATIONAL)": "fotos/kzdlunar.png", "Lightcat": "fotos/Lightcat.jpg", "Icarus": "fotos/Icarus.jpeg", "Zibraim": "fotos/zibraim.png", "Neo (TODOLOGO)": "fotos/Neo.jpeg", "Aural Gaming (RIFT CIRCUIT)": "fotos/Aural.png", "Arcanum Rift Circuit": "fotos/Rift%20Circuit%20Logo.png", "Fenrir (SUMMER FACE-OFF)": "fotos/fENRIR.png", "Tsuhi Esports": "fotos/Tsuhi.png", "Neo": "fotos/Neo.jpeg"};
+
+const DESC={"Nephyx Team": "Campeón Arcanum Rift Circuit", "Xynapse Esports": "Campeón Arcanum Scrim Circuit Invierno · Playoffs ASC Primavera", "Axolotitos Gaming Club": "Campeón ASC Primavera · Top 3 Arcanum Summer Face-Off", "Random Players (ex-DCT)": "Subcampeón ASC Primavera · Campeón Arcanum Summer Face-Off", "Suni Esports (M5)": "Subcampeón Arcanum Summer Face-Off · Líder del Grupo The Fool en la Arcanum Términa Cup", "Lightcat": "Equipo: NAT Violet", "Zibraim": "Equipos: Axolotitos Gaming · Lovestars", "xNeon": "Equipos: M5 · Suni Esports", "Leglacsy": "Equipos: DCT · Random Players", "Leyzin": "Equipos: DCT · Random Players", "Aztkk": "Equipo: Axolotitos Gaming", "Syzotth": "Equipo: Xynapse Esports"};
+const photoOf=n=>PHOTOS[n]||null;
+const PNGFOTO=new Set(["Zibraim","Ame","Aaliyah","Máscara de monitor (Aaliyah)","xNeon","Aztkk","Leyzin"]);
+function picHTML(o,k){
+  const parts=o.split(/\s+y\s+/);
+  if(parts.length===2&&photoOf(parts[0])&&photoOf(parts[1]))return `<div class="pic duo">${parts.map(x=>`<img src="${esc(photoOf(x))}" alt="">`).join("")}</div>`;
+  const f=photoOf(o);
+  if(f)return `<div class="pic${/\.png$/.test(f)&&!PNGFOTO.has(o)?" logo":""}"><img src="${esc(f)}" alt=""></div>`;
+  return `<div class="pic p${k%3}"><span class="l">${esc(ini(o))}</span></div>`;
+}
+const N=CATS.length, KEY="arcanum-awards-2026-draft-v2";
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ini=n=>n.replace(/\s*\(.*$/,"").replace(/^Arcanum\s+/,"").split(/\s+y\s+/).map(p=>p.trim()[0]||"").join("").toUpperCase();
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+let hasVote=false, editing=false, picks=Array(N).fill(-1), locked=false, isCaster=false, canVote=false, ref=null, cur=0, msg={html:"",ok:false};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(d)&&d.length===N)picks=d.map(x=>Number.isInteger(x)&&x>=-1?x:-1)}catch(e){}
+const saveDraft=()=>{try{localStorage.setItem(KEY,JSON.stringify(picks))}catch(e){}};
+const CIERRE=new Date("2026-12-16T00:00:00-06:00");
+const CIERRE_TXT="15 de diciembre, 11:59 pm (hora de México)";
+const editable=()=>Date.now()<CIERRE.getTime();
+const blocked=i=>!!CATS[i].c&&!isCaster;
+const need=()=>CATS.filter((c,i)=>!blocked(i)).length;
+const done=()=>picks.filter((x,i)=>x>=0&&!blocked(i)).length;
+
+function note(html,ok){msg={html,ok};const h=html?`<div class="${ok?"ok":""}">${html}</div>`:"";$("#notice1").innerHTML=h;$("#notice2").innerHTML=h}
+
+function renderTiles(){
+  const q=norm($("#q").value.trim());
+  let shown=0;
+  $("#tiles").innerHTML=CATS.map((c,i)=>{
+    if(q&&!norm(c.n).includes(q)&&!c.o.some(o=>norm(o).includes(q)))return"";
+    shown++;
+    const st=blocked(i)?"Solo casters":picks[i]>=0?(locked?"Votado":"✓ Elegido"):`${c.o.length} nominados`;
+    return `<a class="tile${picks[i]>=0?" done":""}" href="#cat-${i+1}">${esc(c.n)}<span class="st">${st}</span></a>`}).join("");
+  $("#noRes").hidden=shown>0;
+}
+function renderCat(){
+  const c=CATS[cur];
+  $("#cTitle").textContent=c.n; $("#cAbout").textContent=c.d||""; $("#cAbout").hidden=!c.d;
+  $("#cDesc").textContent=blocked(cur)?"Esta categoría la votan solo los casters. Si eres caster, inicia sesión con la cuenta de Google que registraste.":locked?("Tu votación ya fue enviada. Este fue tu voto en esta categoría."+(hasVote&&editable()?" Puedes editarla hasta el "+CIERRE_TXT+".":"")):`Elige a tu favorito entre ${c.o.length} nominados. Puedes cambiarlo hasta que envíes tu votación.`;
+  $("#cards").classList.toggle("locked",locked);
+  $("#cards").innerHTML=c.o.map((o,i)=>{
+    const sel=picks[cur]===i;
+    return `<div class="cd${sel?" sel":""}">${picHTML(o,i+cur)}
+      <button type="button" class="vote" data-i="${i}" aria-pressed="${sel}" ${locked||blocked(cur)?"disabled":""}>${sel?(locked?"Tu voto":"✓ Votado"):"Votar"}</button>
+      <h3>${esc(o)}</h3>${DESC[o]?`<p class="dsc">${esc(DESC[o])}</p>`:""}<small>${esc(c.n)}</small></div>`}).join("");
+  const pv=cur>0, nx=cur<N-1;
+  for(const [id,ok,to] of [["#prev",pv,cur],["#prev2",pv,cur],["#next",nx,cur+2],["#next2",nx,cur+2]]){
+    const a=$(id); a.setAttribute("aria-disabled",!ok); a.href=ok?`#cat-${to}`:"#categorias";
+  }
+  if(!nx){$("#next2").setAttribute("aria-disabled","false");$("#next2").href="#categorias";$("#next2").textContent="Ver todas las categorías"}
+  else $("#next2").textContent="Siguiente categoría →";
+  $("#prev2").style.visibility=pv?"visible":"hidden";
+}
+function sync(){
+  const d=done(), R=need(), t=`${d}/${R}`;
+  $("#whoN").textContent=t; $("#cntN").textContent=t;
+  $$(".sendBtn").forEach(b=>{const ed=locked&&hasVote&&editable();b.disabled=ed?false:(locked||(ref&&!canVote)||d<R);b.textContent=ed?"Editar mis votos":locked?"Votación enviada":d<R?`Enviar mi votación (${d}/${R})`:(editing?"Guardar cambios":"Enviar mi votación")});
+  renderTiles(); if(!$("#v-cat").hidden)renderCat();
+}
+
+// Rutas por hash
+function route(){
+  const h=(location.hash||"#inicio").slice(1);
+  let v=h; const m=h.match(/^cat-(\d+)$/);
+  if(m&&+m[1]>=1&&+m[1]<=N){v="cat";cur=+m[1]-1}
+  else if(h==="resultados"&&$("#navRes").hidden)v="inicio";
+  else if(!["inicio","categorias","resultados"].includes(h))v="inicio";
+  ["inicio","categorias","cat","resultados"].forEach(x=>$("#v-"+x).hidden=x!==v);
+  $$(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v||(v==="cat"&&a.dataset.v==="categorias")));
+  if(v==="cat")renderCat();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>{keep.hidden=true;route()});
+
+$("#q").addEventListener("input",renderTiles);
+$("#cards").addEventListener("click",e=>{
+  const b=e.target.closest(".vote"); if(!b||locked)return;
+  picks[cur]=+b.dataset.i; saveDraft(); sync(); openKeep();
+});
+
+
+// Ventana "Sigue votando"
+const keep=$("#keep");
+function openKeep(){
+  const c=CATS[cur], o=c.o[picks[cur]];
+  $("#kCat").textContent=c.n; $("#kName").textContent=o;
+  $("#kPic").innerHTML=picHTML(o,picks[cur]+cur);
+  const next=picks.findIndex((x,i)=>x<0&&!blocked(i)&&i>cur), any=picks.findIndex((x,i)=>x<0&&!blocked(i)), n=$("#kNext");
+  if(done()===need()){n.textContent="Enviar mi votación";n.href="#categorias";n.dataset.send="1"}
+  else{const t=next>=0?next:any;n.textContent="Siguiente categoría";n.href=`#cat-${t+1}`;delete n.dataset.send}
+  keep.hidden=false; n.focus();
+}
+const closeKeep=()=>{keep.hidden=true};
+$("#kBack").addEventListener("click",closeKeep);
+$("#kNext").addEventListener("click",e=>{closeKeep();if(e.currentTarget.dataset.send){e.preventDefault();$(".sendBtn").click()}});
+keep.addEventListener("click",e=>{if(e.target===keep)closeKeep()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!keep.hidden)closeKeep()});
+
+// Confirmación
+const modal=$("#modal");
+$$(".sendBtn").forEach(b=>b.addEventListener("click",()=>{
+  if(locked&&hasVote&&editable()){startEdit();return}
+  if(!ref){$("#loginBtn").click();return}
+  $("#mList").innerHTML=CATS.map((c,i)=>`<li><span>${esc(c.n)}</span>${esc(c.o[picks[i]]||"No aplica (solo casters)")}</li>`).join("");
+  $("#mWarn").textContent=editable()?`Podrás editar tu votación hasta el ${CIERRE_TXT}. Después quedará definitiva.`:"Después de enviarla no podrás cambiar ningún voto.";
+  modal.hidden=false; $("#mYes").focus();
+}));
+const closeModal=()=>{modal.hidden=true};
+$("#mNo").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeModal()});
+
+function showVoted(v){
+  editing=false; hasVote=true;
+  if(Array.isArray(v)){picks=Array(N).fill(-1);v.slice(0,N).forEach((x,i)=>{if(Number.isInteger(x)&&x>=0&&x<CATS[i].o.length)picks[i]=x})}
+  locked=true; try{localStorage.removeItem(KEY)}catch(e){}
+  const falta=Array.isArray(v)&&v.length<N, ed=editable();
+  note("<b>¡Tu votación quedó registrada!</b> Gracias por votar."+(falta?" Hay categorías nuevas que aún no votas.":"")+(ed?` Puedes editarla hasta el ${CIERRE_TXT}. <button class="btn dark editVote" type="button">Editar mis votos</button>`:" Los ganadores se anuncian en la gala."),true); sync();
+}
+function startEdit(){
+  if(!(hasVote&&editable()))return;
+  editing=true; locked=false; canVote=true;
+  note(`<b>Estás editando tu votación.</b> Cambia lo que quieras y pulsa <b>Guardar cambios</b> (hasta el ${CIERRE_TXT}). <button class="btn dark cancelEdit" type="button">Cancelar</button>`,true);
+  sync();
+}
+async function cancelEdit(){
+  try{const sn=await ref.get(); if(sn.exists)showVoted(sn.data().v)}catch(e){note("No se pudo leer tu votación. Recarga la página.")}
+}
+document.addEventListener("click",e=>{if(e.target.closest(".editVote"))startEdit();else if(e.target.closest(".cancelEdit"))cancelEdit()});
+$("#mYes").addEventListener("click",async()=>{
+  const y=$("#mYes"); y.disabled=true; y.textContent="Enviando…";
+  try{
+    const ex=await ref.get();
+    if(ex.exists&&!editing){modal.hidden=true;showVoted(ex.data().v);return}
+    await ref.set({v:picks.slice(),n:N,t:Date.now()});
+    modal.hidden=true; const was=editing; showVoted(picks);
+    if(was)note("<b>¡Cambios guardados!</b> Tu votación quedó actualizada."+(editable()?` Puedes seguir editándola hasta el ${CIERRE_TXT}. <button class="btn dark editVote" type="button">Editar mis votos</button>`:""),true);
+    location.hash="#categorias";
+  }catch(err){
+    modal.hidden=true;
+    if(editing&&err&&err.code==="permission-denied"){editing=false;await cancelEdit();note("No se pudieron guardar los cambios: el plazo para editar ya cerró. Tu votación anterior sigue registrada.")}
+    else if(err&&err.code==="permission-denied"){canVote=false;note("Tu votación no se pudo guardar: esta cuenta ya votó o la votación está cerrada.")}
+    else note("No se pudo enviar tu votación. Revisa tu conexión e inténtalo de nuevo; tus elecciones siguen guardadas.");
+    sync();
+  }finally{y.disabled=false;y.textContent="Confirmar y enviar"}
+});
+
+// Resultados (solo dueño y editores)
+function renderResults(docs){
+  const T=CATS.map(c=>c.o.map(()=>0)); let total=0, off=0;
+  docs.forEach(d=>{const b=d.data()||{}; if(!Array.isArray(b.v))return; total++; if(b.n!==N)off++;
+    b.v.forEach((x,ci)=>{if(T[ci]&&Number.isInteger(x)&&x>=0&&x<T[ci].length)T[ci][x]++})});
+  $("#rTotal").textContent=total;
+  $("#rNote").innerHTML=off?`<div>${off} voto(s) se guardaron con otra lista de categorías y pueden estar descuadrados.</div>`:"";
+  $("#rGrid").innerHTML=CATS.map((c,ci)=>{
+    const rows=c.o.map((o,oi)=>({o,k:T[ci][oi]})).sort((a,b)=>b.k-a.k);
+    const max=rows[0].k, sum=rows.reduce((s,r)=>s+r.k,0);
+    return `<article class="rc"><h2>${esc(c.n)}<span>${sum} votos</span></h2>${rows.map(r=>{
+      const p=sum?Math.round(100*r.k/sum):0;
+      return `<div class="rr${max>0&&r.k===max?" w":""}"><span class="t">${esc(r.o)}</span><span class="n">${r.k} · ${p}%</span><div class="b"><i style="width:${p}%"></i></div></div>`}).join("")}</article>`}).join("");
+}
+
+note("Cargando…");
+sync(); renderResults([]); route();
+
+(async()=>{
+  const V="10.12.2", base=`https://www.gstatic.com/firebasejs/${V}/`;
+  if(!firebaseConfig||!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith("PEGA")){note("Falta configurar Firebase: pega tus datos en <b>firebase-config.js</b> (ver README).");return}
+  let A,F,AU;
+  try{[A,AU,F]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")])}
+  catch(e){note("No se pudo cargar Firebase. Revisa tu conexión y recarga la página.");return}
+  const app=A.initializeApp(firebaseConfig), auth=AU.getAuth(app), db=F.getFirestore(app);
+  const prov=new AU.GoogleAuthProvider(); prov.setCustomParameters({prompt:"select_account"});
+  let unsubRes=null;
+  $("#loginBtn").addEventListener("click",async()=>{
+    try{await AU.signInWithPopup(auth,prov)}
+    catch(e){if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"))AU.signInWithRedirect(auth,prov);
+      else if(e&&e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")note("No se pudo iniciar sesión. Inténtalo de nuevo.")}
+  });
+  $("#logout").addEventListener("click",()=>AU.signOut(auth));
+  AU.onAuthStateChanged(auth,async u=>{
+    if(unsubRes){unsubRes();unsubRes=null}
+    $("#navRes").hidden=true;
+    if(!u){
+      ref=null; canVote=false; isCaster=false; if(locked||hasVote){locked=false;picks=Array(N).fill(-1)} hasVote=false; editing=false;
+      $("#loginBtn").hidden=false; $("#me").hidden=true;
+      note("Puedes ir eligiendo; para <b>enviar tu votación</b> inicia sesión con Google (un voto por cuenta).");
+      sync(); route(); return;
+    }
+    $("#loginBtn").hidden=true; $("#me").hidden=false; $("#meName").textContent=u.displayName||u.email||""; isCaster=!!u.email&&CASTERS.includes(u.email.toLowerCase());
+    const r=F.doc(db,"votos",u.uid);
+    ref={get:async()=>{const d=await F.getDoc(r);return{exists:d.exists(),data:()=>d.data()}},
+         set:b=>F.setDoc(r,{v:b.v,n:b.n,t:F.serverTimestamp()})};
+    note("Conectando con la votación…");
+    try{
+      const snap=await ref.get();
+      if(snap.exists)showVoted(snap.data().v); else{canVote=true;note("")}
+    }catch(e){note("No se pudo leer tu votación. Recarga la página en un momento.")}
+    sync();
+    const admin=u.email&&ADMINS.map(x=>x.toLowerCase()).includes(u.email.toLowerCase());
+    if(admin){
+      $("#navRes").hidden=false;
+      unsubRes=F.onSnapshot(F.collection(db,"votos"),s=>renderResults(s.docs.map(d=>({data:()=>d.data()}))),
+        ()=>{$("#rNote").innerHTML="<div>No se pudieron leer los resultados. Revisa que tu correo esté en las reglas de Firestore.</div>"});
+    }
+    route();
+  });
+})();
+}
+</script>
+</body>
+</html>
