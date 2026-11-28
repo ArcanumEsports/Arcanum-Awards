@@ -5,8 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arcanum Awards 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800;900&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Tungsten";font-weight:700;font-style:normal;font-display:swap;src:local("Tungsten Bold"),local("Tungsten-Bold"),url("fonts/Tungsten-Bold.woff2") format("woff2")}
+@font-face{font-family:"Foundry Gridnik";font-weight:400;font-style:normal;font-display:swap;src:local("Foundry Gridnik Regular"),local("FoundryGridnik-Regular"),url("fonts/FoundryGridnik-Regular.woff2") format("woff2")}
+@font-face{font-family:"Foundry Gridnik";font-weight:700;font-style:normal;font-display:swap;src:local("Foundry Gridnik Bold"),local("FoundryGridnik-Bold"),url("fonts/FoundryGridnik-Bold.woff2") format("woff2")}
+:root{--ft:"Tungsten","Oswald",Impact,"Arial Narrow",sans-serif;--fb:"Foundry Gridnik","Montserrat",system-ui,sans-serif}
+
 /* VOICE: gala de premios estilo transmisión: solemne en los títulos, directa en los botones.
    IDEA: replica la estructura de una página de nominados de gala (portada, cuadrícula de categorías, barra de votación, tarjetas con botón).
    PICTURE: tarjetas cuadradas de nominados con foto o inicial gigante; la estrella de Arcanum de fondo en la portada.
@@ -14,10 +19,10 @@
    LAYOUT: barra superior, vistas por hash (#inicio, #categorias, #cat-N, #resultados), barra de votación pegajosa. */
 :root{color-scheme:dark;--bg:#0d0f10;--sf:#151a1b;--sf2:#1d2425;--ln:#2f4a4c;--ink:#F5F5F0;--mu:#A7B0B0;--lime:#CFFF04;--fu:#FF2E9A;--in:#5D00FF;--teal:#7FA7AE}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 var(--fb);overflow-x:clip}
 button{font:inherit;color:inherit}
 a{color:inherit}
-.serif{font-family:"Playfair Display",Georgia,serif;font-weight:900;text-transform:uppercase;line-height:1;margin:0;letter-spacing:-.01em}
+.serif{font-family:var(--ft);font-weight:700;text-transform:uppercase;line-height:1;margin:0;letter-spacing:.01em}
 .up{text-transform:uppercase;font-weight:700;letter-spacing:.04em}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(5vw,16px)}
 :focus-visible{outline:3px solid var(--fu);outline-offset:2px}
@@ -39,7 +44,7 @@ a{color:inherit}
 
 /* Portada */
 .hero{position:relative;overflow:hidden;min-height:min(78vh,640px);display:flex;align-items:center;background:radial-gradient(ellipse at 75% 45%,rgba(93,0,255,.45),transparent 60%),radial-gradient(ellipse at 95% 90%,rgba(255,46,154,.28),transparent 55%),#0a0c0d}
-.hero svg.big{position:absolute;right:-4%;top:50%;transform:translateY(-50%) rotate(8deg);width:min(62vw,720px);height:auto;opacity:.9}
+.hero .big{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:min(56vw,620px);height:auto;object-fit:contain;opacity:.95}
 .hero .wrap{position:relative;width:100%}
 .hero h1{font-size:clamp(52px,8vw,96px)}
 .hero p{max-width:34ch;font-size:clamp(17px,1.6vw,21px);text-transform:uppercase;font-weight:600;line-height:1.3;margin:22px 0 30px}
@@ -52,10 +57,10 @@ a{color:inherit}
 /* Categorías */
 .catsv{padding:clamp(40px,6vw,80px) 0 90px;background:radial-gradient(ellipse at 0% 0%,rgba(93,0,255,.22),transparent 50%),var(--bg)}
 .ch{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;margin-bottom:34px}
-.ch h1{font:800 clamp(38px,5vw,54px)/1 Montserrat,sans-serif;text-transform:uppercase;margin:0 0 22px;flex-basis:100%}
+.ch h1{font:700 clamp(46px,6vw,66px)/1 var(--ft);text-transform:uppercase;margin:0 0 22px;flex-basis:100%}
 .ch h1 span{color:var(--lime)}
 .search{flex:1 1 320px;max-width:470px;display:flex;align-items:center;gap:10px;background:rgba(127,167,174,.12);border:1px solid var(--teal);border-radius:4px;padding:0 14px}
-.search input{flex:1;background:none;border:0;color:var(--ink);font:500 16px Montserrat;padding:14px 0;outline:none}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:500 16px var(--fb);padding:14px 0;outline:none}
 .search input::placeholder{color:var(--mu)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px}
 .tile{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:14px;background:var(--sf);border:2px solid var(--ln);text-decoration:none;font-weight:800;font-size:15px;line-height:1.2;text-transform:uppercase;transition:background .15s,color .15s,border-color .15s;position:relative}
@@ -74,7 +79,7 @@ a{color:inherit}
 .vbar .mid .all{font-size:17px;font-weight:800}
 .vbar [aria-disabled=true]{opacity:.4;pointer-events:none}
 .vbar .cnt{justify-self:end;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;text-transform:uppercase}
-.vbar .cnt b{font:900 28px "Playfair Display",serif}
+.vbar .cnt b{font:700 34px var(--ft)}
 
 /* Vista categoría */
 .catv{padding:clamp(36px,6vw,80px) 0 100px;background:radial-gradient(ellipse at 80% 0%,rgba(93,0,255,.25),transparent 55%),var(--bg)}
@@ -85,7 +90,7 @@ a{color:inherit}
 .cd{display:flex;flex-direction:column}
 .pic{aspect-ratio:1;position:relative;overflow:hidden;display:grid;place-items:center}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pic .l{font:900 clamp(64px,8vw,96px)/1 "Playfair Display",serif;color:rgba(255,255,255,.92)}
+.pic .l{font:700 clamp(72px,9vw,110px)/1 var(--ft);color:rgba(255,255,255,.92)}
 .pic.logo{background:radial-gradient(circle at 50% 40%,#26302f,#121718)}.pic.logo img{object-fit:contain;padding:12%}
 .pic.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#000}.pic.duo img{position:static;width:100%;height:100%;object-fit:cover}
 .p0{background:linear-gradient(160deg,#7a2cff,var(--in) 55%,#2a0077)}
@@ -97,7 +102,7 @@ a{color:inherit}
 .cd.sel .pic{outline:3px solid var(--lime);outline-offset:-3px}
 .vote:disabled{cursor:default}
 .locked .cd:not(.sel){opacity:.45}
-.cd h3{font:800 18px/1.15 Montserrat,sans-serif;text-transform:uppercase;margin:14px 0 4px;overflow-wrap:anywhere}
+.cd h3{font:700 24px/1.05 var(--ft);text-transform:uppercase;margin:14px 0 4px;overflow-wrap:anywhere}
 .cd small{color:var(--mu);font-size:15px}
 .cd .dsc{margin:0 0 6px;font-size:14px;line-height:1.35;color:var(--mu)}
 .navfoot{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
@@ -113,11 +118,11 @@ a{color:inherit}
 .rh{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:30px}
 .rh h1{font-size:clamp(40px,6vw,72px)}
 .rh p{color:var(--mu);margin:12px 0 0;font-size:14px}
-.stat b{font:900 52px/1 "Playfair Display",serif;color:var(--lime);display:block}
+.stat b{font:700 60px/1 var(--ft);color:var(--lime);display:block}
 .stat span{color:var(--mu);font-size:13px;text-transform:uppercase;font-weight:700}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:20px}
 .rc{background:var(--sf);border:1px solid var(--ln);padding:20px}
-.rc h2{font:800 18px Montserrat;text-transform:uppercase;margin:0 0 14px;display:flex;justify-content:space-between;gap:10px}
+.rc h2{font:700 22px var(--ft);text-transform:uppercase;margin:0 0 14px;display:flex;justify-content:space-between;gap:10px}
 .rc h2 span{color:var(--mu);font-size:13px;white-space:nowrap}
 .rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px;margin-bottom:10px}
 .rr .n{font-variant-numeric:tabular-nums;color:var(--mu);white-space:nowrap}
@@ -144,15 +149,15 @@ a{color:inherit}
 .kp .x{display:flex;justify-content:flex-end}
 .kp .x button{background:none;border:0;cursor:pointer;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:10px 0;text-decoration:underline;text-underline-offset:6px}
 .kh{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:20px 0 26px;border-bottom:1px solid var(--ln)}
-.kh h2{font:800 clamp(36px,5vw,52px)/1 Montserrat,sans-serif;text-transform:uppercase;margin:0}
+.kh h2{font:700 clamp(44px,6vw,64px)/1 var(--ft);text-transform:uppercase;margin:0}
 .vcard{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding:clamp(18px,3vw,30px);background:radial-gradient(circle at 30% 50%,rgba(93,0,255,.45),transparent 60%),#121a1c;border:1px solid var(--ln)}
 .vcard .k1{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);text-align:center}
-.vcard .k2{font:900 clamp(26px,3.6vw,40px)/1.05 "Playfair Display",serif;text-transform:uppercase;text-align:center;color:var(--lime);margin:18px 0;text-wrap:balance}
+.vcard .k2{font:700 clamp(34px,4.4vw,50px)/1.05 var(--ft);text-transform:uppercase;text-align:center;color:var(--lime);margin:18px 0;text-wrap:balance}
 .vcard .k3{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:center}
 .vcard .k3 img{display:block;height:34px;width:auto;margin:12px auto 0}
 .vcard .pk{background:#0b0f10}
 .vcard .pk .pic{aspect-ratio:4/5}
-.vcard .pk h3{font:800 20px/1.1 Montserrat;text-transform:uppercase;text-align:center;margin:0;padding:12px 10px 4px;color:var(--lime)}
+.vcard .pk h3{font:700 26px/1.05 var(--ft);text-transform:uppercase;text-align:center;margin:0;padding:12px 10px 4px;color:var(--lime)}
 .vcard .pk small{display:block;text-align:center;padding-bottom:12px;color:var(--mu);font-size:12px;font-weight:700;text-transform:uppercase}
 @media(max-width:600px){.vcard{grid-template-columns:1fr}.keep{padding-top:72px}}
 [hidden]{display:none!important}
@@ -160,9 +165,9 @@ a{color:inherit}
   .vbar .wrap{grid-template-columns:1fr auto;padding-block:4px}
   .vbar .mid{grid-column:1/-1;order:3;justify-content:space-between;gap:10px;border-top:1px solid rgba(0,0,0,.15)}
   .vbar .mid a{white-space:nowrap;font-size:12px!important;padding-inline:0}
-  .hero svg.big{opacity:.35;width:90vw;right:-25%}
+  .hero .big{opacity:.3;width:90vw;right:-25%}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
-  .cd h3{font-size:15px}
+  .cd h3{font-size:20px}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .nav{gap:16px}.nav a{font-size:13px}
   .who{display:none}
@@ -185,12 +190,7 @@ a{color:inherit}
 <!-- PORTADA -->
 <section id="v-inicio">
   <div class="hero">
-    <svg class="big" viewBox="0 0 200 200" aria-hidden="true">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6ff6a"/><stop offset=".5" stop-color="#CFFF04"/><stop offset="1" stop-color="#6f8a00"/></linearGradient></defs>
-      <polygon points="100.0,10.0 123.5,73.6 191.3,76.3 138.0,118.4 156.4,183.7 100.0,146.0 43.6,183.7 62.0,118.4 8.7,76.3 76.5,73.6" fill="url(#g)"/>
-      <polygon points="100,10 100,146 43.6,183.7 62,118.4 8.7,76.3 76.5,73.6" fill="#000" opacity=".22"/>
-      <polygon points="100,10 123.5,73.6 100,106" fill="#fff" opacity=".25"/>
-    </svg>
+    <img class="big" src="fotos/ACE26.png" alt="">
     <div class="wrap">
       <h1 class="serif">Nominados</h1>
       <p>Conoce a los nominados y empieza a votar. Elige uno por categoría y envía tu votación una sola vez.</p>
@@ -298,11 +298,11 @@ const CATS=[
  {n:"Mejor co-caster",c:1,o:["Lyssan","Dr. Fabiani","Cesarrom","Varquiria","Chris","Legy","Kio","Rand0m","Prody","MAQS","Ransabia","Muzhu","Ame","Coso","Manolo","Nitales","Suster","Eventune","FroyitoDraak","Persefone","Dianis"]}
 ];
 // Fotos: "Nombre exacto del nominado": "url de la imagen". Si falta, se muestra la inicial.
-const PHOTOS={"Dianis": "fotos/dianis.jpg", "Eventune": "fotos/eventune.jpg", "Dr. Fabiani": "fotos/dr-fabiani.jpg", "FroyitoDraak": "fotos/froyitodraak.jpg", "Legy": "fotos/legy.jpg", "Lyssan": "fotos/lyssan.jpg", "Manolo": "fotos/manolo.jpg", "MAQS": "fotos/maqs.jpg", "Muzhu": "fotos/muzhu.jpg", "Nitales": "fotos/nitales.jpg", "Prody": "fotos/prody.jpg", "Rand0m": "fotos/rand0m.jpg", "Suster": "fotos/suster.jpg", "Varquiria": "fotos/varquiria.jpg", "Cesarrom": "fotos/cesarrom.jpg", "Coso": "fotos/coso.jpg", "Ransabia": "fotos/ransabia.jpg", "Random Players (ex-DCT)": "fotos/random-players-ex-dct.png", "Axolotitos Gaming Club": "fotos/axolotitos-gaming-club.png", "Xynapse Esports": "fotos/xynapse-esports.png", "Nephyx Team": "fotos/nephyx-team.png", "Suni Esports (M5)": "fotos/suni-esports-m5.png", "Arcanum Términa Cup": "fotos/arcanum-termina-cup.png", "Mr.Cacahuates (Manolo)": "fotos/manolo.jpg", "Politoxicómano y divorciado (Varquiria)": "fotos/varquiria.jpg", "Viejito adicto (Ransabia)": "fotos/ransabia.jpg", "Doctor actor de voz (Dr. Fabiani)": "fotos/dr-fabiani.jpg", "Cukka Chan (Legy)": "fotos/legy.jpg", "Dormidito en stream (Varquiria)": "fotos/varquiria.jpg", "Chiao Chichi (Suster)": "fotos/suster.jpg", "Ame": "fotos/ame.png", "Crishan": "fotos/crishan.jpg", "Kio": "fotos/kio.jpeg", "Aaliyah": "fotos/Aaliyah.png", "Máscara de monitor (Aaliyah)": "fotos/Aaliyah.png", "xNeon": "fotos/xNeon.png", "Aztkk": "fotos/aztkk.png", "Leyzin": "fotos/leyzin.png", "JuanKFC (DISEÑADOR)": "fotos/JuanKFC.jpg", "MoonLimon (Content Manager)": "fotos/Moonlimon.jpg", "Arcanum Summer Face-Off": "fotos/ASF.png", "Arcanum Scrim Circuit de Primavera": "fotos/Logo%20ASC%20Primavera.png", "Arcanum Supernova Invitational": "fotos/SupernovaInvitational.png", "Arcanum Scrim Circuit de Invierno": "fotos/asc_invierno.png", "Ruined Souls": "fotos/RS.png", "Xiao Shizi": "fotos/xiaoshizi.png", "Pajama Parties (ASC PRIMAVERA)": "fotos/PAJAMAPARTIES.png", "HG4 (ASC INVIERNO)": "fotos/HG4.png", "KZD Lunar (SUPERNOVA INVITATIONAL)": "fotos/kzdlunar.png", "Lightcat": "fotos/Lightcat.jpg"};
+const PHOTOS={"Dianis": "fotos/dianis.jpg", "Eventune": "fotos/eventune.jpg", "Dr. Fabiani": "fotos/dr-fabiani.jpg", "FroyitoDraak": "fotos/froyitodraak.jpg", "Legy": "fotos/legy.jpg", "Lyssan": "fotos/lyssan.jpg", "Manolo": "fotos/manolo.jpg", "MAQS": "fotos/maqs.jpg", "Muzhu": "fotos/muzhu.jpg", "Nitales": "fotos/nitales.jpg", "Prody": "fotos/prody.jpg", "Rand0m": "fotos/rand0m.jpg", "Suster": "fotos/suster.jpg", "Varquiria": "fotos/varquiria.jpg", "Cesarrom": "fotos/cesarrom.jpg", "Coso": "fotos/coso.jpg", "Ransabia": "fotos/ransabia.jpg", "Random Players (ex-DCT)": "fotos/random-players-ex-dct.png", "Axolotitos Gaming Club": "fotos/axolotitos-gaming-club.png", "Xynapse Esports": "fotos/xynapse-esports.png", "Nephyx Team": "fotos/nephyx-team.png", "Suni Esports (M5)": "fotos/suni-esports-m5.png", "Arcanum Términa Cup": "fotos/arcanum-termina-cup.png", "Mr.Cacahuates (Manolo)": "fotos/manolo.jpg", "Politoxicómano y divorciado (Varquiria)": "fotos/varquiria.jpg", "Viejito adicto (Ransabia)": "fotos/ransabia.jpg", "Doctor actor de voz (Dr. Fabiani)": "fotos/dr-fabiani.jpg", "Cukka Chan (Legy)": "fotos/legy.jpg", "Dormidito en stream (Varquiria)": "fotos/varquiria.jpg", "Chiao Chichi (Suster)": "fotos/suster.jpg", "Ame": "fotos/ame.png", "Crishan": "fotos/crishan.jpg", "Kio": "fotos/kio.jpeg", "Aaliyah": "fotos/Aaliyah.png", "Máscara de monitor (Aaliyah)": "fotos/Aaliyah.png", "xNeon": "fotos/xNeon.png", "Aztkk": "fotos/aztkk.png", "Leyzin": "fotos/leyzin.png", "JuanKFC (DISEÑADOR)": "fotos/JuanKFC.jpg", "MoonLimon (Content Manager)": "fotos/Moonlimon.jpg", "Arcanum Summer Face-Off": "fotos/ASF.png", "Arcanum Scrim Circuit de Primavera": "fotos/Logo%20ASC%20Primavera.png", "Arcanum Supernova Invitational": "fotos/SupernovaInvitational.png", "Arcanum Scrim Circuit de Invierno": "fotos/asc_invierno.png", "Ruined Souls": "fotos/RS.png", "Xiao Shizi": "fotos/xiaoshizi.png", "Pajama Parties (ASC PRIMAVERA)": "fotos/PAJAMAPARTIES.png", "HG4 (ASC INVIERNO)": "fotos/HG4.png", "KZD Lunar (SUPERNOVA INVITATIONAL)": "fotos/kzdlunar.png", "Lightcat": "fotos/Lightcat.jpg", "Icarus": "fotos/Icarus.jpeg", "Zibraim": "fotos/zibraim.png", "Neo (TODOLOGO)": "fotos/Neo.jpeg", "Aural Gaming (RIFT CIRCUIT)": "fotos/Aural.png", "Arcanum Rift Circuit": "fotos/Rift%20Circuit%20Logo.png", "Fenrir (SUMMER FACE-OFF)": "fotos/fENRIR.png", "Tsuhi Esports": "fotos/Tsuhi.png"};
 
 const DESC={"Nephyx Team": "Campeón Arcanum Rift Circuit", "Xynapse Esports": "Campeón Arcanum Scrim Circuit Invierno · Playoffs ASC Primavera", "Axolotitos Gaming Club": "Campeón ASC Primavera · Top 3 Arcanum Summer Face-Off", "Random Players (ex-DCT)": "Subcampeón ASC Primavera · Campeón Arcanum Summer Face-Off", "Suni Esports (M5)": "Subcampeón Arcanum Summer Face-Off · Líder del Grupo The Fool en la Arcanum Términa Cup", "Lightcat": "Equipo: NAT Violet", "Zibraim": "Equipos: Axolotitos Gaming · Lovestars", "xNeon": "Equipos: M5 · Suni Esports", "Leglacsy": "Equipos: DCT · Random Players", "Leyzin": "Equipos: DCT · Random Players", "Aztkk": "Equipo: Axolotitos Gaming", "Syzotth": "Equipo: Xynapse Esports"};
 const photoOf=n=>PHOTOS[n]||null;
-const PNGFOTO=new Set(["Ame","Aaliyah","Máscara de monitor (Aaliyah)","xNeon","Aztkk","Leyzin"]);
+const PNGFOTO=new Set(["Zibraim","Ame","Aaliyah","Máscara de monitor (Aaliyah)","xNeon","Aztkk","Leyzin"]);
 function picHTML(o,k){
   const parts=o.split(/\s+y\s+/);
   if(parts.length===2&&photoOf(parts[0])&&photoOf(parts[1]))return `<div class="pic duo">${parts.map(x=>`<img src="${esc(photoOf(x))}" alt="">`).join("")}</div>`;
